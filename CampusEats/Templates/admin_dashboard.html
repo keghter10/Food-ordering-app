@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - CampusEats</title>
+</head>
+<body>
+
+    <h1>CampusEats Admin Dashboard</h1>
+
+    <h2>Platform Overview</h2>
+
+    <div>
+        <h3>Total Students</h3>
+        <p>{{ total_students }}</p>
+    </div>
+
+    <div>
+        <h3>Total Vendors</h3>
+        <p>{{ total_vendors }}</p>
+    </div>
+
+    <div>
+        <h3>Total Orders</h3>
+        <p>{{ total_orders }}</p>
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('admin_users') }}">Manage Users</a>
+<br><br>
+    <a href="{{ url_for('admin_vendors') }}">Manage Vendors</a>
+<br><br>
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+</body>
+</html>

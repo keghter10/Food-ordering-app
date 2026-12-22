@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Vendors - CampusEats</title>
+</head>
+<body>
+
+    <h1>CampusEats Vendor Management</h1>
+
+    <h2>Registered Vendors</h2>
+
+    {% if vendors %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Owner's Name</th>
+                <th>Email</th>
+                <th>Business Name</th>
+                <th>Location</th>
+            </tr>
+
+            {% for vendor in vendors %}
+                <tr>
+                    <td>{{ vendor.full_name }}</td>
+                    <td>{{ vendor.email }}</td>
+                    <td>{{ vendor.business_name }}</td>
+                    <td>{{ vendor.location }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No registered vendors found.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+
+</body>
+</html>

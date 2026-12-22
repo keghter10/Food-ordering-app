@@ -1,0 +1,39 @@
+\<!DOCTYPE html>
+
+\<html> \<head>     \<title>My Orders - CampusEats\</title> \</head> \<body>
+
+```
+<h1>My Orders</h1>
+
+{% if orders %}
+    {% for order in orders %}
+        <div>
+            <h3>Order #{{ order.id }}</h3>
+
+            <p>Status: {{ order.status }}</p>
+            <p>Total: ₦{{ order.total_amount }}</p>
+            <p>Order Date: {{ order.created_at }}</p>
+
+            <h4>Ordered Items:</h4>
+
+            {% for item in order_items[order.id] %}
+                <p>
+                    {{ item.menu_item }} -
+                    Quantity: {{ item.quantity }} -
+                    Price: ₦{{ item.price }}
+                </p>
+            {% endfor %}
+
+            <hr>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>You haven't placed any orders yet.</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+```
+
+\</body>
+\</html>

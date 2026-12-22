@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusEats - Order Confirmation</title>
+</head>
+<body>
+
+    <h1>✓ Order Placed Successfully!</h1>
+
+    <p>Thank you for ordering with CampusEats.</p>
+
+    <h2>Order Details</h2>
+
+    <p>Order Reference: {{ order_reference }}</p>
+
+    {% for item in order_items %}
+
+        <h3>{{ item['name'] }}</h3>
+
+        <p>Price: ₦{{ item['price'] }}</p>
+
+        <p>Quantity: {{ item['quantity'] }}</p>
+
+        <p>Subtotal: ₦{{ item['price'] * item['quantity'] }}</p>
+
+        <hr>
+
+    {% endfor %}
+
+    <h2>Total Amount: ₦{{ total }}</h2>
+
+    <p>Please pay the vendor when collecting your food.</p>
+
+    <br>
+
+    <a href="{{ url_for('student_dashboard') }}">
+        Return to Dashboard
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusEats - Vendor Menu</title>
+</head>
+<body>
+
+    <h1>{{ vendor['business_name'] }} Menu</h1>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green; font-weight: bold;">
+                ✓ {{ message }}
+            </p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    <p>Location: {{ vendor['location'] }}</p>
+    <br><br>
+
+<a href="{{ url_for('view_cart') }}">View My Cart</a>
+
+<br><br>
+
+    {% if menu_items %}
+
+        {% for item in menu_items %}
+
+            <h2>{{ item['name'] }}</h2>
+
+            <p>{{ item['description'] }}</p>
+
+            <p>Price: ₦{{ item['price'] }}</p>
+
+<form action="{{ url_for('add_to_cart', item_id=item['id']) }}" method="POST">
+    <button type="submit">Add to Cart</button>
+</form>
+
+<hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>This vendor has no meals available at the moment.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('browse_vendors') }}">Back to Vendors</a>
+
+</body>
+</html>

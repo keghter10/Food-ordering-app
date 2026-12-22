@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusEats - Vendor Dashboard</title>
+</head>
+<body>
+
+    <h1>Vendor Dashboard</h1>
+
+    <h2>Welcome to CampusEats!</h2>
+
+    <p>Manage your food business here.</p>
+
+    <a href="{{ url_for('manage_menu') }}">Manage Menu</a>
+
+    <br><br>
+
+   <a href="{{ url_for('vendor_orders') }}">
+    <button>View Orders</button>
+</a>
+
+    <br><br>
+
+    <a href="/logout">Logout</a>
+
+</body>
+</html>

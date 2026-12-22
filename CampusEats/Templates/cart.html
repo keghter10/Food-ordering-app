@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusEats - My Cart</title>
+</head>
+<body>
+
+    <h1>My Shopping Cart</h1>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green; font-weight: bold;">
+                ✓ {{ message }}
+            </p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    {% if cart_items %}
+
+        {% for item in cart_items %}
+
+            <h2>{{ item['name'] }}</h2>
+
+            <p>Price: ₦{{ item['price'] }}</p>
+
+            <p>Quantity: {{ item['quantity'] }}</p>
+
+<form action="{{ url_for('update_cart', item_id=item['id']) }}" method="POST">
+    <button type="submit" name="action" value="decrease">−</button>
+    <button type="submit" name="action" value="increase">+</button>
+</form>
+
+<form action="{{ url_for('remove_from_cart', item_id=item['id']) }}" method="POST">
+    <button type="submit">Remove</button>
+</form>
+
+            <p>Subtotal: ₦{{ item['price'] * item['quantity'] }}</p>
+
+            <hr>
+
+        {% endfor %}
+
+        <h2>Total: ₦{{ total }}</h2>
+        <br>
+
+<a href="{{ url_for('checkout') }}">
+    Proceed to Checkout
+</a>
+
+    {% else %}
+
+        <p>Your cart is empty.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('browse_vendors') }}">Continue Shopping</a>
+
+</body>
+</html>

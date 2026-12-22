@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusEats - Checkout</title>
+</head>
+<body>
+
+    <h1>Checkout</h1>
+
+    <h2>Review Your Order</h2>
+
+    {% if cart_items %}
+
+        {% for item in cart_items %}
+
+            <h3>{{ item['name'] }}</h3>
+
+            <p>Price: ₦{{ item['price'] }}</p>
+
+            <p>Quantity: {{ item['quantity'] }}</p>
+
+            <p>Subtotal: ₦{{ item['price'] * item['quantity'] }}</p>
+
+            <hr>
+
+        {% endfor %}
+
+        <h2>Total Amount: ₦{{ total }}</h2>
+
+        <p>You will pay the vendor when collecting your order.</p>
+
+        <form action="{{ url_for('place_order') }}" method="POST">
+            <button type="submit">Confirm Order</button>
+        </form>
+
+    {% else %}
+
+        <p>Your cart is empty.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('view_cart') }}">Back to Cart</a>
+
+</body>
+</html>
